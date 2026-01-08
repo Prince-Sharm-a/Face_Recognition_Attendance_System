@@ -16,6 +16,7 @@ __pycache__/
 # IDE
 .vscode/
 .idea/
+build/*.
 
 # Ignore CSV files
 **/*.csv
