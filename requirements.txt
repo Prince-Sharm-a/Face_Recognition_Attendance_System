@@ -15,3 +15,47 @@
 ## .venv\Scripts\activate
 ## py -m pip install <package name>
 ## py -m pip freeze > requirements.txt
+
+## Creating exe file from py file of project
+1. Installation:
+Open your terminal or command prompt and Install PyInstaller using pip.
+Code
+
+    pip install pyinstaller
+
+2. Basic Usage (Creating a Single Executable):
+Navigate to the directory containing your Python script in the terminal. For example, if your script is named my_script.py: 
+Code
+
+    cd /path/to/your/script
+
+Run PyInstaller with the --onefile option to create a single executable file:
+Code
+
+    pyinstaller --onefile my_script.py
+
+Replace my_script.py with the actual name of your Python script. 
+3. Locating the Executable:
+After PyInstaller finishes, it creates several folders: __pycache__, build, and dist.
+The generated executable file will be located in the dist folder. For example, dist/my_script.exe on Windows.
+
+4. Additional Options:
+--windowed or --noconsole: Use this for GUI applications to prevent a console window from appearing alongside your application.
+Code
+
+    pyinstaller --onefile --windowed my_script.py
+
+--icon=ICON_FILE.ico: Add a custom icon to your executable (Windows requires .ico files).
+Code
+
+    pyinstaller --onefile --icon=my_icon.ico my_script.py
+
+--add-data "SOURCE_PATH;DEST_PATH": Include additional data files or folders required by your application (e.g., images, configuration files). Replace SOURCE_PATH with the path to your file/folder and DEST_PATH with its desired location relative to the executable in the bundled application.
+Code
+
+    pyinstaller --onefile --add-data "images;images" my_script.py
+
+--name "AppName": Specify a custom name for the executable and the associated directories.
+Code
+
+    pyinstaller --onefile --name "MyCoolApp" my_script.py

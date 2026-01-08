@@ -1,2 +1,18 @@
 .ipynb_checkpoints
 .virtual_documents
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Environment variables
+.env
+
+# IDE
+.vscode/
+.idea/

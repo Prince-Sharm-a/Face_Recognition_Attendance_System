@@ -10,37 +10,32 @@ try:
     from tkinter import ttk
     import customtkinter as ctk
     from datetime import datetime
+    # import face_recognition
 except Exception as e:
     print('Install tkinter Package')
     messagebox.showwarning(title='Install Packages',message='Install these packages : opencv-python, opencv-contrib-python, opencv-python-headless, opencv-contrib-python-headless, os, Pillow, customtkinter')
 
 window=tk.Tk()
 window.title("Face recognition system")
-# window.config(bg='whitesmoke')
-# window.attributes('-alpha',0.5)
-
-# bg_image=ctk.CTkImage(Image.open('cover.jpg'),size=(window.winfo_screenwidth(),window.winfo_screenheight()))
-# bg_label=ctk.CTkLabel(window,image=bg_image)
-# bg_label.place(x=0,y=0)
+window.config(bg='whitesmoke')
 
 fr=tk.Frame(window)
 fr.pack()
-# fr.attributes('-alpha',0.5)
 
-uif=tk.LabelFrame(fr,text='Add User',bg=window['bg'])
+uif=tk.LabelFrame(fr,text='Add User')
 uif.grid(column=0,row=0,padx=5,pady=3)
 
-l1=tk.Label(uif,text="Name :",font=("Algerian",15))
+l1=tk.Label(uif,text="Name :",font=("Algerian",15),bg="whitesmoke")
 l1.grid(column=0,row=0)
 t1=tk.Entry(uif,width=25,bd=5)
 t1.grid(column=1,row=0)
 
-l2=tk.Label(uif,text="Age :",font=("Algerian",15))
+l2=tk.Label(uif,text="Age :",font=("Algerian",15),bg='whitesmoke')
 l2.grid(column=0,row=1)
 t2=tk.Spinbox(uif,width=20,bd=5,from_=5,to=100)
 t2.grid(column=1,row=1)
 
-l3=tk.Label(uif,text="Address :",font=("Algerian",15))
+l3=tk.Label(uif,text="Address :",font=("Algerian",15),bg="whitesmoke")
 l3.grid(column=0,row=2)
 t3=tk.Entry(uif,width=30,bd=2)
 t3.grid(column=1,row=2)
@@ -83,11 +78,12 @@ def detect_face():
     att_list=[]
     def draw_boundary(img,classifier,scaleFactor,minNeighbors,color,clf):
         gray_image= cv2.cvtColor(img,cv2.COLOR_BGR2GRAY)
+        # img_encoding=face_recognition.face_encodings(gray_image)[0]
         features=classifier.detectMultiScale(gray_image,scaleFactor,minNeighbors)
         coords=[]
         for(x,y,w,h) in features:
             cv2.rectangle(img,(x,y),(x+w,y+h),color,2)
-            id,pred=clf.predict(gray_image[y:y+h,x:x+w])
+            id,pred=clf.predict(gray_image[y:y+h+1,x:x+w+1])
             confidence=int(100*(1-pred/300))
 
             file=open('database/st_data.csv','r')
@@ -97,7 +93,7 @@ def detect_face():
             id_list=list(i[0] for i in da)
             file.close()
             
-            if confidence>76:
+            if confidence>78:
                 if str(id) in id_list:
                     if str(id) not in att_list:
                         att_list.append(str(id))
@@ -111,7 +107,7 @@ def detect_face():
         return img
     
     # def recognize(img,clf,faceCascade):
-    #     draw_boundary(img,faceCascade,1.2,8,(255,255,255),clf)  
+    #     draw_boundary(img,faceCascade,1.2,4,(255,255,255),clf)  
     #     return img
     
     faceCascade=cv2.CascadeClassifier("haarcascade_frontalface_default.xml")
@@ -122,7 +118,7 @@ def detect_face():
     
     while True:
         ret,img= video_capture.read()
-        img=draw_boundary(img,faceCascade,1.15,8,(255,255,255),clf)
+        img=draw_boundary(img,faceCascade,1.07,4,(255,255,255),clf)
         if not ret:
             break
         cv2.imshow("Face Detection",img)
