@@ -21,6 +21,7 @@ __pycache__/
 **/*.csv
 
 # Ignore images
+**/.jpg
 **/*.jpg
 **/*.jpeg
 **/*.png
