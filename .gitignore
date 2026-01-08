@@ -16,3 +16,14 @@ __pycache__/
 # IDE
 .vscode/
 .idea/
+
+# Ignore CSV files
+**/*.csv
+
+# Ignore images
+**/*.jpg
+**/*.jpeg
+**/*.png
+**/*.gif
+**/*.webp
+**/*.svg
